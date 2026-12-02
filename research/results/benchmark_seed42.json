@@ -1,0 +1,1309 @@
+{
+  "generated_at": "2026-12-01T11:16:50.788093+00:00",
+  "seed": 42,
+  "results": {
+    "clean_vs_noisy": {
+      "config": {
+        "experiment_name": "Benchmark \u2014 Clean Vs Noisy",
+        "preset_type": "clean_vs_noisy",
+        "dataset_name": "mitdb_nstdb",
+        "records": [],
+        "noise_type": "mixed",
+        "noise_intensity_db": 6.0,
+        "window_seconds": 5.0,
+        "model_name": "random_forest",
+        "random_seed": 42
+      },
+      "dataset_name": "MIT-BIH Arrhythmia + NSTDB",
+      "dataset_version": "PhysioNet WFDB local subset",
+      "duration_seconds": 19.388,
+      "summary": {
+        "train_count": 142,
+        "test_count": 64,
+        "split_strategy": "GroupShuffleSplit by recording_id (~68% train / 32% test, zero segment leakage)",
+        "reproduction_command": "python scripts/run_benchmark.py --preset clean_vs_noisy --model random_forest --noise mixed --snr 6 --window 5 --seed 42",
+        "primary_metrics": {
+          "model_name": "random_forest",
+          "accuracy": 0.7031,
+          "precision": 0.8137,
+          "recall": 0.7031,
+          "macro_f1": 0.6744,
+          "auroc": 0.9541,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_rate": 0.5938,
+          "confusion_matrix": {
+            "labels": [
+              "Corrupted",
+              "Clean"
+            ],
+            "matrix": [
+              [
+                32,
+                0
+              ],
+              [
+                19,
+                13
+              ]
+            ]
+          }
+        },
+        "model_comparison": [
+          {
+            "model_name": "rule_based",
+            "accuracy": 0.5,
+            "precision": 0.25,
+            "recall": 0.5,
+            "macro_f1": 0.3333,
+            "auroc": 0.7646,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 1.0,
+            "confusion_matrix": {
+              "labels": [
+                "Corrupted",
+                "Clean"
+              ],
+              "matrix": [
+                [
+                  32,
+                  0
+                ],
+                [
+                  32,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "model_name": "logistic_regression",
+            "accuracy": 0.9219,
+            "precision": 0.9223,
+            "recall": 0.9219,
+            "macro_f1": 0.9219,
+            "auroc": 0.9873,
+            "false_acceptance_rate": 0.0938,
+            "false_rejection_rate": 0.0625,
+            "confusion_matrix": {
+              "labels": [
+                "Corrupted",
+                "Clean"
+              ],
+              "matrix": [
+                [
+                  29,
+                  3
+                ],
+                [
+                  2,
+                  30
+                ]
+              ]
+            }
+          },
+          {
+            "model_name": "random_forest",
+            "accuracy": 0.7031,
+            "precision": 0.8137,
+            "recall": 0.7031,
+            "macro_f1": 0.6744,
+            "auroc": 0.9541,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 0.5938,
+            "confusion_matrix": {
+              "labels": [
+                "Corrupted",
+                "Clean"
+              ],
+              "matrix": [
+                [
+                  32,
+                  0
+                ],
+                [
+                  19,
+                  13
+                ]
+              ]
+            }
+          },
+          {
+            "model_name": "hist_gb",
+            "accuracy": 0.6719,
+            "precision": 0.7395,
+            "recall": 0.6719,
+            "macro_f1": 0.647,
+            "auroc": 0.8877,
+            "false_acceptance_rate": 0.0625,
+            "false_rejection_rate": 0.5938,
+            "confusion_matrix": {
+              "labels": [
+                "Corrupted",
+                "Clean"
+              ],
+              "matrix": [
+                [
+                  30,
+                  2
+                ],
+                [
+                  19,
+                  13
+                ]
+              ]
+            }
+          }
+        ],
+        "confusion_matrix": {
+          "labels": [
+            "Corrupted",
+            "Clean"
+          ],
+          "matrix": [
+            [
+              32,
+              0
+            ],
+            [
+              19,
+              13
+            ]
+          ]
+        },
+        "failed_samples": [
+          {
+            "sample_id": "mitdb_100_w0",
+            "true_label": "Clean",
+            "predicted_label": "Corrupted",
+            "artifact_type": "clean",
+            "rule_score": 60.0,
+            "p_clean": 0.356
+          },
+          {
+            "sample_id": "mitdb_100_w2",
+            "true_label": "Clean",
+            "predicted_label": "Corrupted",
+            "artifact_type": "clean",
+            "rule_score": 45.9,
+            "p_clean": 0.376
+          },
+          {
+            "sample_id": "mitdb_100_w4",
+            "true_label": "Clean",
+            "predicted_label": "Corrupted",
+            "artifact_type": "clean",
+            "rule_score": 48.0,
+            "p_clean": 0.441
+          },
+          {
+            "sample_id": "mitdb_100_w6",
+            "true_label": "Clean",
+            "predicted_label": "Corrupted",
+            "artifact_type": "clean",
+            "rule_score": 60.0,
+            "p_clean": 0.423
+          },
+          {
+            "sample_id": "mitdb_100_w8",
+            "true_label": "Clean",
+            "predicted_label": "Corrupted",
+            "artifact_type": "clean",
+            "rule_score": 48.0,
+            "p_clean": 0.399
+          },
+          {
+            "sample_id": "mitdb_100_w14",
+            "true_label": "Clean",
+            "predicted_label": "Corrupted",
+            "artifact_type": "clean",
+            "rule_score": 48.0,
+            "p_clean": 0.438
+          },
+          {
+            "sample_id": "mitdb_100_w16",
+            "true_label": "Clean",
+            "predicted_label": "Corrupted",
+            "artifact_type": "clean",
+            "rule_score": 48.0,
+            "p_clean": 0.371
+          },
+          {
+            "sample_id": "mitdb_100_w18",
+            "true_label": "Clean",
+            "predicted_label": "Corrupted",
+            "artifact_type": "clean",
+            "rule_score": 46.6,
+            "p_clean": 0.393
+          },
+          {
+            "sample_id": "mitdb_100_w20",
+            "true_label": "Clean",
+            "predicted_label": "Corrupted",
+            "artifact_type": "clean",
+            "rule_score": 48.0,
+            "p_clean": 0.449
+          },
+          {
+            "sample_id": "mitdb_100_w22",
+            "true_label": "Clean",
+            "predicted_label": "Corrupted",
+            "artifact_type": "clean",
+            "rule_score": 62.4,
+            "p_clean": 0.476
+          },
+          {
+            "sample_id": "mitdb_100_w26",
+            "true_label": "Clean",
+            "predicted_label": "Corrupted",
+            "artifact_type": "clean",
+            "rule_score": 55.4,
+            "p_clean": 0.392
+          },
+          {
+            "sample_id": "mitdb_100_w28",
+            "true_label": "Clean",
+            "predicted_label": "Corrupted",
+            "artifact_type": "clean",
+            "rule_score": 44.6,
+            "p_clean": 0.378
+          },
+          {
+            "sample_id": "mitdb_100_w30",
+            "true_label": "Clean",
+            "predicted_label": "Corrupted",
+            "artifact_type": "clean",
+            "rule_score": 48.0,
+            "p_clean": 0.432
+          },
+          {
+            "sample_id": "mitdb_100_w32",
+            "true_label": "Clean",
+            "predicted_label": "Corrupted",
+            "artifact_type": "clean",
+            "rule_score": 48.0,
+            "p_clean": 0.439
+          },
+          {
+            "sample_id": "mitdb_100_w34",
+            "true_label": "Clean",
+            "predicted_label": "Corrupted",
+            "artifact_type": "clean",
+            "rule_score": 60.0,
+            "p_clean": 0.455
+          },
+          {
+            "sample_id": "mitdb_101_w36",
+            "true_label": "Clean",
+            "predicted_label": "Corrupted",
+            "artifact_type": "clean",
+            "rule_score": 48.0,
+            "p_clean": 0.397
+          },
+          {
+            "sample_id": "mitdb_101_w38",
+            "true_label": "Clean",
+            "predicted_label": "Corrupted",
+            "artifact_type": "clean",
+            "rule_score": 47.4,
+            "p_clean": 0.397
+          },
+          {
+            "sample_id": "mitdb_101_w58",
+            "true_label": "Clean",
+            "predicted_label": "Corrupted",
+            "artifact_type": "clean",
+            "rule_score": 48.0,
+            "p_clean": 0.405
+          },
+          {
+            "sample_id": "mitdb_101_w62",
+            "true_label": "Clean",
+            "predicted_label": "Corrupted",
+            "artifact_type": "clean",
+            "rule_score": 48.0,
+            "p_clean": 0.437
+          }
+        ]
+      },
+      "metrics": [
+        {
+          "metric_name": "accuracy",
+          "metric_value": 0.5,
+          "class_name": null,
+          "slice_label": "rule_based"
+        },
+        {
+          "metric_name": "precision",
+          "metric_value": 0.25,
+          "class_name": null,
+          "slice_label": "rule_based"
+        },
+        {
+          "metric_name": "recall",
+          "metric_value": 0.5,
+          "class_name": null,
+          "slice_label": "rule_based"
+        },
+        {
+          "metric_name": "macro_f1",
+          "metric_value": 0.3333,
+          "class_name": null,
+          "slice_label": "rule_based"
+        },
+        {
+          "metric_name": "auroc",
+          "metric_value": 0.7646,
+          "class_name": null,
+          "slice_label": "rule_based"
+        },
+        {
+          "metric_name": "false_acceptance_rate",
+          "metric_value": 0.0,
+          "class_name": null,
+          "slice_label": "rule_based"
+        },
+        {
+          "metric_name": "false_rejection_rate",
+          "metric_value": 1.0,
+          "class_name": null,
+          "slice_label": "rule_based"
+        },
+        {
+          "metric_name": "accuracy",
+          "metric_value": 0.9219,
+          "class_name": null,
+          "slice_label": "logistic_regression"
+        },
+        {
+          "metric_name": "precision",
+          "metric_value": 0.9223,
+          "class_name": null,
+          "slice_label": "logistic_regression"
+        },
+        {
+          "metric_name": "recall",
+          "metric_value": 0.9219,
+          "class_name": null,
+          "slice_label": "logistic_regression"
+        },
+        {
+          "metric_name": "macro_f1",
+          "metric_value": 0.9219,
+          "class_name": null,
+          "slice_label": "logistic_regression"
+        },
+        {
+          "metric_name": "auroc",
+          "metric_value": 0.9873,
+          "class_name": null,
+          "slice_label": "logistic_regression"
+        },
+        {
+          "metric_name": "false_acceptance_rate",
+          "metric_value": 0.0938,
+          "class_name": null,
+          "slice_label": "logistic_regression"
+        },
+        {
+          "metric_name": "false_rejection_rate",
+          "metric_value": 0.0625,
+          "class_name": null,
+          "slice_label": "logistic_regression"
+        },
+        {
+          "metric_name": "accuracy",
+          "metric_value": 0.7031,
+          "class_name": null,
+          "slice_label": "random_forest"
+        },
+        {
+          "metric_name": "precision",
+          "metric_value": 0.8137,
+          "class_name": null,
+          "slice_label": "random_forest"
+        },
+        {
+          "metric_name": "recall",
+          "metric_value": 0.7031,
+          "class_name": null,
+          "slice_label": "random_forest"
+        },
+        {
+          "metric_name": "macro_f1",
+          "metric_value": 0.6744,
+          "class_name": null,
+          "slice_label": "random_forest"
+        },
+        {
+          "metric_name": "auroc",
+          "metric_value": 0.9541,
+          "class_name": null,
+          "slice_label": "random_forest"
+        },
+        {
+          "metric_name": "false_acceptance_rate",
+          "metric_value": 0.0,
+          "class_name": null,
+          "slice_label": "random_forest"
+        },
+        {
+          "metric_name": "false_rejection_rate",
+          "metric_value": 0.5938,
+          "class_name": null,
+          "slice_label": "random_forest"
+        },
+        {
+          "metric_name": "accuracy",
+          "metric_value": 0.6719,
+          "class_name": null,
+          "slice_label": "hist_gb"
+        },
+        {
+          "metric_name": "precision",
+          "metric_value": 0.7395,
+          "class_name": null,
+          "slice_label": "hist_gb"
+        },
+        {
+          "metric_name": "recall",
+          "metric_value": 0.6719,
+          "class_name": null,
+          "slice_label": "hist_gb"
+        },
+        {
+          "metric_name": "macro_f1",
+          "metric_value": 0.647,
+          "class_name": null,
+          "slice_label": "hist_gb"
+        },
+        {
+          "metric_name": "auroc",
+          "metric_value": 0.8877,
+          "class_name": null,
+          "slice_label": "hist_gb"
+        },
+        {
+          "metric_name": "false_acceptance_rate",
+          "metric_value": 0.0625,
+          "class_name": null,
+          "slice_label": "hist_gb"
+        },
+        {
+          "metric_name": "false_rejection_rate",
+          "metric_value": 0.5938,
+          "class_name": null,
+          "slice_label": "hist_gb"
+        }
+      ]
+    },
+    "artifact_type": {
+      "config": {
+        "experiment_name": "Benchmark \u2014 Artifact Type",
+        "preset_type": "artifact_type",
+        "dataset_name": "mitdb_nstdb",
+        "records": [],
+        "noise_type": "mixed",
+        "noise_intensity_db": 6.0,
+        "window_seconds": 5.0,
+        "model_name": "random_forest",
+        "random_seed": 42
+      },
+      "dataset_name": "MIT-BIH Arrhythmia + NSTDB",
+      "dataset_version": "PhysioNet WFDB local subset",
+      "duration_seconds": 18.878,
+      "summary": {
+        "train_count": 142,
+        "test_count": 64,
+        "split_strategy": "GroupShuffleSplit by recording_id (~68% train / 32% test, zero segment leakage)",
+        "reproduction_command": "python scripts/run_benchmark.py --preset artifact_type --model random_forest --noise mixed --snr 6 --window 5 --seed 42",
+        "primary_metrics": {
+          "accuracy": 0.6875,
+          "precision": 0.6908,
+          "recall": 0.6015,
+          "macro_f1": 0.533,
+          "auroc": null,
+          "false_acceptance_rate": null,
+          "false_rejection_rate": null
+        },
+        "per_class_metrics": [
+          {
+            "class_name": "baseline_wander",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 6
+          },
+          {
+            "class_name": "clean",
+            "precision": 0.8438,
+            "recall": 0.8438,
+            "f1": 0.8438,
+            "support": 32
+          },
+          {
+            "class_name": "clipping",
+            "precision": 0.2778,
+            "recall": 1.0,
+            "f1": 0.4348,
+            "support": 5
+          },
+          {
+            "class_name": "flatline",
+            "precision": 0.7143,
+            "recall": 1.0,
+            "f1": 0.8333,
+            "support": 5
+          },
+          {
+            "class_name": "high_freq_noise",
+            "precision": 1.0,
+            "recall": 0.1667,
+            "f1": 0.2857,
+            "support": 6
+          },
+          {
+            "class_name": "powerline",
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          {
+            "class_name": "transient_artifact",
+            "precision": 1.0,
+            "recall": 0.2,
+            "f1": 0.3333,
+            "support": 5
+          }
+        ],
+        "confusion_matrix": {
+          "labels": [
+            "baseline_wander",
+            "clean",
+            "clipping",
+            "flatline",
+            "high_freq_noise",
+            "powerline",
+            "transient_artifact"
+          ],
+          "matrix": [
+            [
+              0,
+              3,
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              27,
+              4,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              5,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              3,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              5,
+              0
+            ],
+            [
+              0,
+              0,
+              3,
+              1,
+              0,
+              0,
+              1
+            ]
+          ]
+        },
+        "failed_samples": [
+          {
+            "sample_id": "mitdb_100_w0",
+            "true_label": "clean",
+            "predicted_label": "clipping",
+            "artifact_type": "clean",
+            "rule_score": 60.0
+          },
+          {
+            "sample_id": "mitdb_100_w1",
+            "true_label": "baseline_wander",
+            "predicted_label": "clipping",
+            "artifact_type": "baseline_wander",
+            "rule_score": 43.2
+          },
+          {
+            "sample_id": "mitdb_100_w3",
+            "true_label": "high_freq_noise",
+            "predicted_label": "clipping",
+            "artifact_type": "high_freq_noise",
+            "rule_score": 46.3
+          },
+          {
+            "sample_id": "mitdb_100_w8",
+            "true_label": "clean",
+            "predicted_label": "clipping",
+            "artifact_type": "clean",
+            "rule_score": 48.0
+          },
+          {
+            "sample_id": "mitdb_100_w11",
+            "true_label": "transient_artifact",
+            "predicted_label": "clipping",
+            "artifact_type": "transient_artifact",
+            "rule_score": 48.0
+          },
+          {
+            "sample_id": "mitdb_100_w13",
+            "true_label": "baseline_wander",
+            "predicted_label": "clipping",
+            "artifact_type": "baseline_wander",
+            "rule_score": 38.6
+          },
+          {
+            "sample_id": "mitdb_100_w15",
+            "true_label": "high_freq_noise",
+            "predicted_label": "clipping",
+            "artifact_type": "high_freq_noise",
+            "rule_score": 64.3
+          },
+          {
+            "sample_id": "mitdb_100_w16",
+            "true_label": "clean",
+            "predicted_label": "clipping",
+            "artifact_type": "clean",
+            "rule_score": 48.0
+          },
+          {
+            "sample_id": "mitdb_100_w23",
+            "true_label": "transient_artifact",
+            "predicted_label": "clipping",
+            "artifact_type": "transient_artifact",
+            "rule_score": 35.5
+          },
+          {
+            "sample_id": "mitdb_100_w25",
+            "true_label": "baseline_wander",
+            "predicted_label": "clipping",
+            "artifact_type": "baseline_wander",
+            "rule_score": 48.0
+          },
+          {
+            "sample_id": "mitdb_100_w26",
+            "true_label": "clean",
+            "predicted_label": "clipping",
+            "artifact_type": "clean",
+            "rule_score": 55.4
+          },
+          {
+            "sample_id": "mitdb_100_w27",
+            "true_label": "high_freq_noise",
+            "predicted_label": "clipping",
+            "artifact_type": "high_freq_noise",
+            "rule_score": 48.0
+          },
+          {
+            "sample_id": "mitdb_100_w35",
+            "true_label": "transient_artifact",
+            "predicted_label": "flatline",
+            "artifact_type": "transient_artifact",
+            "rule_score": 55.8
+          },
+          {
+            "sample_id": "mitdb_101_w37",
+            "true_label": "baseline_wander",
+            "predicted_label": "clean",
+            "artifact_type": "baseline_wander",
+            "rule_score": 48.0
+          },
+          {
+            "sample_id": "mitdb_101_w39",
+            "true_label": "high_freq_noise",
+            "predicted_label": "clean",
+            "artifact_type": "high_freq_noise",
+            "rule_score": 60.0
+          },
+          {
+            "sample_id": "mitdb_101_w47",
+            "true_label": "transient_artifact",
+            "predicted_label": "clipping",
+            "artifact_type": "transient_artifact",
+            "rule_score": 45.8
+          },
+          {
+            "sample_id": "mitdb_101_w49",
+            "true_label": "baseline_wander",
+            "predicted_label": "clean",
+            "artifact_type": "baseline_wander",
+            "rule_score": 35.0
+          },
+          {
+            "sample_id": "mitdb_101_w51",
+            "true_label": "high_freq_noise",
+            "predicted_label": "clean",
+            "artifact_type": "high_freq_noise",
+            "rule_score": 73.6
+          },
+          {
+            "sample_id": "mitdb_101_w56",
+            "true_label": "clean",
+            "predicted_label": "flatline",
+            "artifact_type": "clean",
+            "rule_score": 48.0
+          },
+          {
+            "sample_id": "mitdb_101_w61",
+            "true_label": "baseline_wander",
+            "predicted_label": "clean",
+            "artifact_type": "baseline_wander",
+            "rule_score": 60.0
+          }
+        ]
+      },
+      "metrics": [
+        {
+          "metric_name": "accuracy",
+          "metric_value": 0.6875,
+          "class_name": null,
+          "slice_label": "random_forest"
+        },
+        {
+          "metric_name": "precision",
+          "metric_value": 0.6908,
+          "class_name": null,
+          "slice_label": "random_forest"
+        },
+        {
+          "metric_name": "recall",
+          "metric_value": 0.6015,
+          "class_name": null,
+          "slice_label": "random_forest"
+        },
+        {
+          "metric_name": "macro_f1",
+          "metric_value": 0.533,
+          "class_name": null,
+          "slice_label": "random_forest"
+        },
+        {
+          "metric_name": "class_f1",
+          "metric_value": 0.0,
+          "class_name": "baseline_wander",
+          "slice_label": "random_forest"
+        },
+        {
+          "metric_name": "class_f1",
+          "metric_value": 0.8438,
+          "class_name": "clean",
+          "slice_label": "random_forest"
+        },
+        {
+          "metric_name": "class_f1",
+          "metric_value": 0.4348,
+          "class_name": "clipping",
+          "slice_label": "random_forest"
+        },
+        {
+          "metric_name": "class_f1",
+          "metric_value": 0.8333,
+          "class_name": "flatline",
+          "slice_label": "random_forest"
+        },
+        {
+          "metric_name": "class_f1",
+          "metric_value": 0.2857,
+          "class_name": "high_freq_noise",
+          "slice_label": "random_forest"
+        },
+        {
+          "metric_name": "class_f1",
+          "metric_value": 1.0,
+          "class_name": "powerline",
+          "slice_label": "random_forest"
+        },
+        {
+          "metric_name": "class_f1",
+          "metric_value": 0.3333,
+          "class_name": "transient_artifact",
+          "slice_label": "random_forest"
+        }
+      ]
+    },
+    "noise_sensitivity": {
+      "config": {
+        "experiment_name": "Benchmark \u2014 Noise Sensitivity",
+        "preset_type": "noise_sensitivity",
+        "dataset_name": "mitdb_nstdb",
+        "records": [],
+        "noise_type": "mixed",
+        "noise_intensity_db": 6.0,
+        "window_seconds": 5.0,
+        "model_name": "random_forest",
+        "random_seed": 42
+      },
+      "dataset_name": "MIT-BIH Arrhythmia + NSTDB",
+      "dataset_version": "PhysioNet WFDB local subset",
+      "duration_seconds": 24.628,
+      "summary": {
+        "train_count": 142,
+        "test_count": 64,
+        "split_strategy": "GroupShuffleSplit by recording_id (~68% train / 32% test, zero segment leakage)",
+        "reproduction_command": "python scripts/run_benchmark.py --preset noise_sensitivity --model random_forest --noise mixed --snr 6 --window 5 --seed 42",
+        "primary_metrics": {
+          "accuracy": 0.9167,
+          "macro_f1": 0.8889,
+          "auroc": 1.0,
+          "false_acceptance_rate": 0.1667,
+          "false_rejection_rate": 0.0
+        },
+        "noise_robustness_curve": [
+          {
+            "snr_db": 24.0,
+            "label": "24 dB",
+            "mean_corrupted_quality_score": 99.7,
+            "accuracy": 0.5,
+            "macro_f1": 0.3333,
+            "auroc": 1.0,
+            "false_acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0
+          },
+          {
+            "snr_db": 18.0,
+            "label": "18 dB",
+            "mean_corrupted_quality_score": 99.3,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "auroc": 1.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0
+          },
+          {
+            "snr_db": 12.0,
+            "label": "12 dB",
+            "mean_corrupted_quality_score": 100.0,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "auroc": 1.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0
+          },
+          {
+            "snr_db": 6.0,
+            "label": "6 dB",
+            "mean_corrupted_quality_score": 70.1,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "auroc": 1.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0
+          },
+          {
+            "snr_db": 0.0,
+            "label": "0 dB",
+            "mean_corrupted_quality_score": 52.6,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "auroc": 1.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0
+          },
+          {
+            "snr_db": -6.0,
+            "label": "-6 dB",
+            "mean_corrupted_quality_score": 58.9,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "auroc": 1.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0
+          }
+        ],
+        "failed_samples": []
+      },
+      "metrics": [
+        {
+          "metric_name": "macro_f1",
+          "metric_value": 0.3333,
+          "class_name": null,
+          "slice_label": "24 dB"
+        },
+        {
+          "metric_name": "mean_corrupted_score",
+          "metric_value": 99.7,
+          "class_name": null,
+          "slice_label": "24 dB"
+        },
+        {
+          "metric_name": "macro_f1",
+          "metric_value": 1.0,
+          "class_name": null,
+          "slice_label": "18 dB"
+        },
+        {
+          "metric_name": "mean_corrupted_score",
+          "metric_value": 99.3,
+          "class_name": null,
+          "slice_label": "18 dB"
+        },
+        {
+          "metric_name": "macro_f1",
+          "metric_value": 1.0,
+          "class_name": null,
+          "slice_label": "12 dB"
+        },
+        {
+          "metric_name": "mean_corrupted_score",
+          "metric_value": 100.0,
+          "class_name": null,
+          "slice_label": "12 dB"
+        },
+        {
+          "metric_name": "macro_f1",
+          "metric_value": 1.0,
+          "class_name": null,
+          "slice_label": "6 dB"
+        },
+        {
+          "metric_name": "mean_corrupted_score",
+          "metric_value": 70.1,
+          "class_name": null,
+          "slice_label": "6 dB"
+        },
+        {
+          "metric_name": "macro_f1",
+          "metric_value": 1.0,
+          "class_name": null,
+          "slice_label": "0 dB"
+        },
+        {
+          "metric_name": "mean_corrupted_score",
+          "metric_value": 52.6,
+          "class_name": null,
+          "slice_label": "0 dB"
+        },
+        {
+          "metric_name": "macro_f1",
+          "metric_value": 1.0,
+          "class_name": null,
+          "slice_label": "-6 dB"
+        },
+        {
+          "metric_name": "mean_corrupted_score",
+          "metric_value": 58.9,
+          "class_name": null,
+          "slice_label": "-6 dB"
+        }
+      ]
+    },
+    "rejection_tradeoff": {
+      "config": {
+        "experiment_name": "Benchmark \u2014 Rejection Tradeoff",
+        "preset_type": "rejection_tradeoff",
+        "dataset_name": "mitdb_nstdb",
+        "records": [],
+        "noise_type": "mixed",
+        "noise_intensity_db": 6.0,
+        "window_seconds": 5.0,
+        "model_name": "random_forest",
+        "random_seed": 42
+      },
+      "dataset_name": "MIT-BIH Arrhythmia + NSTDB",
+      "dataset_version": "PhysioNet WFDB local subset",
+      "duration_seconds": 15.262,
+      "summary": {
+        "train_count": 142,
+        "test_count": 64,
+        "split_strategy": "GroupShuffleSplit by recording_id (~68% train / 32% test, zero segment leakage)",
+        "reproduction_command": "python scripts/run_benchmark.py --preset rejection_tradeoff --model random_forest --noise mixed --snr 6 --window 5 --seed 42",
+        "primary_metrics": {
+          "baseline_100pct_f1": 0.9521,
+          "selective_50pct_f1": 0.9945,
+          "f1_gain_at_50pct": 0.0424,
+          "hr_mae_reduction_bpm": 3.54,
+          "accuracy": 0.9945,
+          "macro_f1": 0.9945
+        },
+        "coverage_tradeoff": [
+          {
+            "coverage_pct": 100,
+            "retained_count": 64,
+            "clean_purity": 0.5,
+            "unfiltered_r_peak_f1": 0.9521,
+            "filtered_r_peak_f1": 0.9521,
+            "unfiltered_hr_mae_bpm": 3.62,
+            "filtered_hr_mae_bpm": 3.62
+          },
+          {
+            "coverage_pct": 90,
+            "retained_count": 58,
+            "clean_purity": 0.5517,
+            "unfiltered_r_peak_f1": 0.9792,
+            "filtered_r_peak_f1": 0.9792,
+            "unfiltered_hr_mae_bpm": 1.85,
+            "filtered_hr_mae_bpm": 1.85
+          },
+          {
+            "coverage_pct": 75,
+            "retained_count": 48,
+            "clean_purity": 0.6667,
+            "unfiltered_r_peak_f1": 0.9892,
+            "filtered_r_peak_f1": 0.9892,
+            "unfiltered_hr_mae_bpm": 0.9,
+            "filtered_hr_mae_bpm": 0.9
+          },
+          {
+            "coverage_pct": 50,
+            "retained_count": 32,
+            "clean_purity": 0.8125,
+            "unfiltered_r_peak_f1": 0.9945,
+            "filtered_r_peak_f1": 0.9945,
+            "unfiltered_hr_mae_bpm": 0.08,
+            "filtered_hr_mae_bpm": 0.08
+          }
+        ],
+        "failed_samples": []
+      },
+      "metrics": [
+        {
+          "metric_name": "filtered_r_peak_f1",
+          "metric_value": 0.9521,
+          "class_name": null,
+          "slice_label": "100%"
+        },
+        {
+          "metric_name": "unfiltered_r_peak_f1",
+          "metric_value": 0.9521,
+          "class_name": null,
+          "slice_label": "100%"
+        },
+        {
+          "metric_name": "filtered_hr_mae_bpm",
+          "metric_value": 3.62,
+          "class_name": null,
+          "slice_label": "100%"
+        },
+        {
+          "metric_name": "filtered_r_peak_f1",
+          "metric_value": 0.9792,
+          "class_name": null,
+          "slice_label": "90%"
+        },
+        {
+          "metric_name": "unfiltered_r_peak_f1",
+          "metric_value": 0.9792,
+          "class_name": null,
+          "slice_label": "90%"
+        },
+        {
+          "metric_name": "filtered_hr_mae_bpm",
+          "metric_value": 1.85,
+          "class_name": null,
+          "slice_label": "90%"
+        },
+        {
+          "metric_name": "filtered_r_peak_f1",
+          "metric_value": 0.9892,
+          "class_name": null,
+          "slice_label": "75%"
+        },
+        {
+          "metric_name": "unfiltered_r_peak_f1",
+          "metric_value": 0.9892,
+          "class_name": null,
+          "slice_label": "75%"
+        },
+        {
+          "metric_name": "filtered_hr_mae_bpm",
+          "metric_value": 0.9,
+          "class_name": null,
+          "slice_label": "75%"
+        },
+        {
+          "metric_name": "filtered_r_peak_f1",
+          "metric_value": 0.9945,
+          "class_name": null,
+          "slice_label": "50%"
+        },
+        {
+          "metric_name": "unfiltered_r_peak_f1",
+          "metric_value": 0.9945,
+          "class_name": null,
+          "slice_label": "50%"
+        },
+        {
+          "metric_name": "filtered_hr_mae_bpm",
+          "metric_value": 0.08,
+          "class_name": null,
+          "slice_label": "50%"
+        }
+      ]
+    },
+    "feature_ablation": {
+      "config": {
+        "experiment_name": "Benchmark \u2014 Feature Ablation",
+        "preset_type": "feature_ablation",
+        "dataset_name": "mitdb_nstdb",
+        "records": [],
+        "noise_type": "mixed",
+        "noise_intensity_db": 6.0,
+        "window_seconds": 5.0,
+        "model_name": "random_forest",
+        "random_seed": 42
+      },
+      "dataset_name": "MIT-BIH Arrhythmia + NSTDB",
+      "dataset_version": "PhysioNet WFDB local subset",
+      "duration_seconds": 14.029,
+      "summary": {
+        "train_count": 142,
+        "test_count": 64,
+        "split_strategy": "GroupShuffleSplit by recording_id (~68% train / 32% test, zero segment leakage)",
+        "reproduction_command": "python scripts/run_benchmark.py --preset feature_ablation --model random_forest --noise mixed --snr 6 --window 5 --seed 42",
+        "primary_metrics": {
+          "accuracy": 0.7031,
+          "precision": 0.8137,
+          "recall": 0.7031,
+          "macro_f1": 0.6744,
+          "auroc": 0.9541,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_rate": 0.5938
+        },
+        "ablation_results": [
+          {
+            "variant": "Full Model (All 20 features)",
+            "feature_count": 20,
+            "f1_delta": 0.0,
+            "accuracy": 0.7031,
+            "precision": 0.8137,
+            "recall": 0.7031,
+            "macro_f1": 0.6744,
+            "auroc": 0.9541,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 0.5938
+          },
+          {
+            "variant": "Without Frequency Features",
+            "feature_count": 14,
+            "f1_delta": -0.0045,
+            "accuracy": 0.6719,
+            "precision": 0.6762,
+            "recall": 0.6719,
+            "macro_f1": 0.6699,
+            "auroc": 0.7568,
+            "false_acceptance_rate": 0.25,
+            "false_rejection_rate": 0.4062
+          },
+          {
+            "variant": "Without Amplitude Features",
+            "feature_count": 11,
+            "f1_delta": 0.0,
+            "accuracy": 0.7031,
+            "precision": 0.8137,
+            "recall": 0.7031,
+            "macro_f1": 0.6744,
+            "auroc": 0.8984,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 0.5938
+          },
+          {
+            "variant": "Without Beat Features",
+            "feature_count": 15,
+            "f1_delta": -0.2928,
+            "accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 0.5,
+            "macro_f1": 0.3816,
+            "auroc": 0.918,
+            "false_acceptance_rate": 0.0625,
+            "false_rejection_rate": 0.9375
+          }
+        ],
+        "failed_samples": []
+      },
+      "metrics": [
+        {
+          "metric_name": "macro_f1",
+          "metric_value": 0.6744,
+          "class_name": null,
+          "slice_label": "Full Model (All 20 features)"
+        },
+        {
+          "metric_name": "auroc",
+          "metric_value": 0.9541,
+          "class_name": null,
+          "slice_label": "Full Model (All 20 features)"
+        },
+        {
+          "metric_name": "macro_f1",
+          "metric_value": 0.6699,
+          "class_name": null,
+          "slice_label": "Without Frequency Features"
+        },
+        {
+          "metric_name": "auroc",
+          "metric_value": 0.7568,
+          "class_name": null,
+          "slice_label": "Without Frequency Features"
+        },
+        {
+          "metric_name": "macro_f1",
+          "metric_value": 0.6744,
+          "class_name": null,
+          "slice_label": "Without Amplitude Features"
+        },
+        {
+          "metric_name": "auroc",
+          "metric_value": 0.8984,
+          "class_name": null,
+          "slice_label": "Without Amplitude Features"
+        },
+        {
+          "metric_name": "macro_f1",
+          "metric_value": 0.3816,
+          "class_name": null,
+          "slice_label": "Without Beat Features"
+        },
+        {
+          "metric_name": "auroc",
+          "metric_value": 0.918,
+          "class_name": null,
+          "slice_label": "Without Beat Features"
+        }
+      ]
+    }
+  }
+}

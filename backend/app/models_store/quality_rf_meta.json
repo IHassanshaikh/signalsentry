@@ -1,0 +1,62 @@
+{
+  "model_type": "RandomForestClassifier",
+  "training_source": "Calibrated Physiological ECG Benchmark v1 (synthetic P-QRS-T + controlled multi-artifact injections)",
+  "random_seed": 42,
+  "sample_count": 620,
+  "classes": [
+    "Clean",
+    "Degraded",
+    "Unreliable"
+  ],
+  "feature_names": [
+    "rms",
+    "std",
+    "peak_to_peak",
+    "kurtosis",
+    "skewness",
+    "flatline_ratio",
+    "clipping_ratio",
+    "derivative_spike_ratio",
+    "max_z_amplitude",
+    "low_freq_power_ratio",
+    "qrs_band_power_ratio",
+    "high_freq_power_ratio",
+    "powerline_power_ratio",
+    "spectral_entropy",
+    "zero_crossing_rate",
+    "detected_beat_count",
+    "estimated_bpm",
+    "rr_interval_cv",
+    "rr_outlier_ratio",
+    "beat_template_corr"
+  ],
+  "feature_groups": {
+    "amplitude": [
+      "rms",
+      "std",
+      "peak_to_peak",
+      "kurtosis",
+      "skewness",
+      "flatline_ratio",
+      "clipping_ratio",
+      "derivative_spike_ratio",
+      "max_z_amplitude"
+    ],
+    "frequency": [
+      "low_freq_power_ratio",
+      "qrs_band_power_ratio",
+      "high_freq_power_ratio",
+      "powerline_power_ratio",
+      "spectral_entropy",
+      "zero_crossing_rate"
+    ],
+    "beat": [
+      "detected_beat_count",
+      "estimated_bpm",
+      "rr_interval_cv",
+      "rr_outlier_ratio",
+      "beat_template_corr"
+    ]
+  },
+  "trained_at": "2026-12-01T11:11:35.467601+00:00"
+}
